@@ -68,6 +68,22 @@ The pushed URL is the model deliverable. Need: Docker Desktop/Engine, Alibaba Cl
 - Run checks before committing: `MODEL_DIR="$PWD/models" /e/python/python deploy/test_api.py`.
 - Do not commit credentials, ACR tokens, or the completed student-ID form to a **public** repo. Keep the repo private and add members as collaborators.
 
-## Remaining deliverable
+## Team & division of work
 
-`Job Duty Allocation_Form.xlsx` needs all group members' names, student IDs and duties. Only known member: 何浩东 / 226040345.
+| Role | Member | Student ID | Duties | Status |
+|---|---|---|---|---|
+| Coordination + sentiment model | 何浩东 | 226040345 | Subtask 1: data understanding, TF-IDF + LogisticRegression, 5-fold CV (weighted F1 0.8330), reproducible training code and verification | Done, pushed |
+| Topic model review | Member B (TBD) | TBD | Subtask 2: verify 18-class label / topic-ID mapping, confirm 5-fold CV (weighted F1 0.9847), error analysis | Model ready; review pending |
+| Deployment | Member C (TBD) | TBD | Dockerfile, numpy FastAPI service, ACR image build/push, container endpoint and resource tests (port 5020, RAM ≤ 900 MB, no GPU/internet) | Code ready; blocked on Docker + ACR |
+| Reporting & submission | Member D (TBD) | TBD | Aggregate CV results, fill duty form, organise Peer Evaluation, prepare Blackboard submission | CV files ready; form pending |
+
+The editable form is `Job Duty Allocation_Form_draft.xlsx` (original template `Job Duty Allocation_Form.xlsx` left untouched). Fill in Group ID and the three missing names / student IDs before submission. Duties are already filled in and match the actual work; **Peer Evaluation is cross-checked by the instructor**, so keep the form consistent with what each member really did.
+
+## Outstanding items
+
+| Item | Owner | Deadline |
+|---|---|---|
+| Docker image + public ACR URL (model deliverable) | Member C | 15 Dec |
+| Duty form: Group ID + 3 names / IDs | Member D | 15 Dec |
+| Peer Evaluation questionnaire | All members | 20 Dec |
+| Final Blackboard submission | Member D | as announced |
