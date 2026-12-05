@@ -60,6 +60,14 @@ docker pull <registry.cn-<region>.aliyuncs.com>/<namespace>/<repo>:latest   # op
 
 The pushed URL is the model deliverable. Need: Docker Desktop/Engine, Alibaba Cloud account, public ACR namespace + repository, and `docker login`.
 
+## Collaboration
+
+- Clone: `git clone <repo-url>`
+- One branch per task, e.g. `git checkout -b topic-review`, `git checkout -b docker-acr`.
+- Keep `master` stable. Push your branch, open a Pull Request, and let another member review before merging.
+- Run checks before committing: `MODEL_DIR="$PWD/models" /e/python/python deploy/test_api.py`.
+- Do not commit credentials, ACR tokens, or the completed student-ID form to a **public** repo. Keep the repo private and add members as collaborators.
+
 ## Remaining deliverable
 
 `Job Duty Allocation_Form.xlsx` needs all group members' names, student IDs and duties. Only known member: 何浩东 / 226040345.
