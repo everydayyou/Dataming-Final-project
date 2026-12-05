@@ -1,0 +1,14 @@
+{
+  "task": "sentiment",
+  "labels": [
+    -1,
+    1
+  ],
+  "base": "tfidf_char_wb_2_5_min_df1_sublinear + LogisticRegression(C=8, balanced)",
+  "cv5_weighted_f1": {
+    "mean": 0.8330210089573304,
+    "std": 0.008716460618499493
+  },
+  "n_train": 6466,
+  "positive_ratio": 0.645685122177544
+}

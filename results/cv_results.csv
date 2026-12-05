@@ -1,0 +1,15 @@
+﻿task,fold,weighted_f1
+sentiment,1,0.841989
+sentiment,2,0.844764
+sentiment,3,0.823107
+sentiment,4,0.826042
+sentiment,5,0.829203
+sentiment,mean,0.833021
+sentiment,std,0.008716
+topic,1,0.982941
+topic,2,0.983824
+topic,3,0.986138
+topic,4,0.984665
+topic,5,0.98585
+topic,mean,0.984684
+topic,std,0.001204

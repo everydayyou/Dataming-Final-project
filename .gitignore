@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Runtime artifacts
+*.log
+.env
+.env.*
+cache/
+logs/
+tmp/
+temp/
+
+# Local model runtime outputs (bundles are tracked)
+*.onnx
