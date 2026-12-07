@@ -11,7 +11,7 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import f1_score
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.environ.get("MDS_CACHE", r"E:\workbuddystorage\MDS5020-Group Project\output")
+OUT = os.environ.get("MDS_CACHE", os.path.join(ROOT, "cache"))
 d = pd.read_excel(os.path.join(ROOT, "Subtask2-topic_classification", "training_news-topic.xlsx"))
 txt = [re.sub(r"\s+", "", str(x).replace("：", ":").replace("（", "(").replace("）", ")")) for x in d["news_title"]]
 lab = sorted(d["topic"].unique())
