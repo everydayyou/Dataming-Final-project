@@ -8,11 +8,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # numpy / fastapi / uvicorn only: no torch, no sklearn, no GPU runtime.
+ARG PIP_INDEX_URL=https://pypi.org/simple
 COPY deploy/requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r /app/requirements.txt
+RUN pip install --no-cache-dir -i ${PIP_INDEX_URL} -r /app/requirements.txt
 
 COPY deploy/linear_np.py deploy/serve.py /app/
-COPY models/ /app/models/
+COPY models/sentiment/bundle.json models/sentiment/weights.npz models/sentiment/meta.json /app/models/sentiment/
+COPY models/topic/bundle.json models/topic/weights.npz models/topic/meta.json /app/models/topic/
 
 EXPOSE 5020
 

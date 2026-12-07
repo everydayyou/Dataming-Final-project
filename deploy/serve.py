@@ -10,6 +10,7 @@ Endpoints (port 5020, JSON UTF-8):
 import os
 import sys
 import time
+from typing import Optional
 
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -25,7 +26,11 @@ TOPIC = None
 
 
 class NewsIn(BaseModel):
-    news_text: str
+    news_text: Optional[str] = ""
+
+
+def _clip_prob(prob: float) -> float:
+    return round(min(1.0, max(0.0, float(prob))), 6)
 
 
 def load_models():
@@ -50,14 +55,14 @@ def health():
 
 @app.post("/predict_sentiment")
 def predict_sentiment(body: NewsIn):
-    lab, prob = SENT.predict_one(body.news_text)
-    return {"sentiment": int(lab), "probability": round(float(prob), 6)}
+    lab, prob = SENT.predict_one(body.news_text or "")
+    return {"sentiment": int(lab), "probability": _clip_prob(prob)}
 
 
 @app.post("/predict_topic")
 def predict_topic(body: NewsIn):
-    lab, prob = TOPIC.predict_one(body.news_text)
-    return {"topic": str(lab), "probability": round(float(prob), 6)}
+    lab, prob = TOPIC.predict_one(body.news_text or "")
+    return {"topic": str(lab), "probability": _clip_prob(prob)}
 
 
 if __name__ == "__main__":
