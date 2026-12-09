@@ -8,7 +8,7 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import f1_score, classification_report
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE = os.environ.get("MDS_CACHE", r"E:\workbuddystorage\MDS5020-Group Project\output")
+CACHE = os.environ.get("MDS_CACHE", os.path.join(ROOT, "cache"))
 TOPIC_LABELS = ["上市保荐书", "保荐/核查意见", "公司章程", "公司章程修订", "关联交易", "分配方案决议公告",
                 "分配方案实施", "分配预案", "半年度报告全文", "发行保荐书", "年度报告全文", "年度报告摘要",
                 "独立董事候选人声明", "独立董事提名人声明", "独立董事述职报告", "股东大会决议公告",

@@ -6,7 +6,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SENT = os.path.join(ROOT, "Subtask1-sentiment_analysis", "training_news-sentiment.xlsx")
 TOPIC = os.path.join(ROOT, "Subtask2-topic_classification", "training_news-topic.xlsx")
-OUT = os.environ.get("MDS_CACHE", r"E:\workbuddystorage\MDS5020-Group Project\output")
+OUT = os.environ.get("MDS_CACHE", os.path.join(ROOT, "cache"))
 
 from sklearn.pipeline import Pipeline, FeatureUnion
 from sklearn.feature_extraction.text import TfidfVectorizer

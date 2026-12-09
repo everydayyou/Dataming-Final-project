@@ -14,7 +14,7 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import f1_score
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE = os.environ.get("MDS_CACHE", r"E:\workbuddystorage\MDS5020-Group Project\output")
+CACHE = os.environ.get("MDS_CACHE", os.path.join(ROOT, "cache"))
 os.makedirs(CACHE, exist_ok=True)
 
 
